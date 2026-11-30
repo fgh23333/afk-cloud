@@ -160,12 +160,17 @@ WorkingDirectory=${WORKSPACE_DIR}
 Environment=NODE_ENV=production
 Environment=PORT=8788
 Environment=NODE_OPTIONS=--max-old-space-size=384
+Environment=AGY_CLI_DISABLE_AUTO_UPDATE=1
 EnvironmentFile=${WORKSPACE_DIR}/.env
 ExecStart=$(command -v pnpm) run shim
 Restart=always
 RestartSec=5
+Nice=10
+CPUWeight=40
+IOWeight=40
+OOMScoreAdjust=300
 MemoryHigh=256M
-MemoryMax=384M
+MemoryMax=360M
 StandardOutput=journal
 StandardError=journal
 LimitNOFILE=65536
@@ -194,9 +199,14 @@ WorkingDirectory=/root
 Environment=NODE_OPTIONS=--max-old-space-size=384
 Environment=HOME=/root
 Environment=PATH=/usr/local/bin:/usr/bin:/bin:/root/.local/bin
+Environment=AGY_CLI_DISABLE_AUTO_UPDATE=1
 ExecStart=${AGY_EXEC} remote-control serve
 Restart=always
 RestartSec=5
+RuntimeMaxSec=86400
+CPUWeight=200
+OOMScoreAdjust=-300
+MemoryLow=180M
 MemoryHigh=420M
 MemoryMax=560M
 LimitNOFILE=65536

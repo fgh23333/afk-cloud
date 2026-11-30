@@ -295,6 +295,10 @@ export function buildSanitizedEnv(source: NodeJS.ProcessEnv = process.env): Node
     env[key] = value;
   }
   env.TZ = 'Asia/Shanghai';
+  // 默认禁用无人值守 agy 子进程自动拉起 --bg-updater / agy --version 抢占内存
+  if (env.AGY_CLI_DISABLE_AUTO_UPDATE === undefined) {
+    env.AGY_CLI_DISABLE_AUTO_UPDATE = '1';
+  }
   return env;
 }
 
@@ -445,7 +449,7 @@ export function invokeAgy(opts: AgyInvokeOptions): Promise<string> {
   }
 
   if (process.env.NODE_ENV !== 'test') {
-    const minMemMb = Math.max(0, parseInt(process.env.AFK_MIN_MEM_MB || '120', 10));
+    const minMemMb = Math.max(0, parseInt(process.env.AFK_MIN_MEM_MB || '180', 10));
     const availMb = getLinuxMemAvailableMb();
     if (minMemMb > 0 && availMb > 0 && availMb < minMemMb) {
       return Promise.reject(
